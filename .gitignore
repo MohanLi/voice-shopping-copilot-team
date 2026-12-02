@@ -1,0 +1,60 @@
+# --- secrets ---
+.env
+*.env
+!.env.example
+
+# --- data: raw downloads and built artifacts are reproducible (scripts/download_assets.py, `voiceshop ingest`, `voiceshop index`) ---
+data/raw/
+data/processed/
+data/index/
+data/transfer/
+# small, committed inputs: a raw sample for tests and the cached LLM attribute extraction
+!data/sample/
+!data/derived/
+
+# --- local models (hundreds of MB; fetched by scripts/download_assets.py) ---
+models/
+
+# --- runtime output ---
+logs/
+!logs/.gitkeep
+.cache/
+audio_out/
+*.sqlite
+*.sqlite-journal
+
+# --- evaluation: reports are committed, raw transcripts with full tool payloads are not ---
+eval/results/**/raw/
+eval/results/**/audio/
+# the ProofAgent evidence bundle holds the whole conversation in clear; the validated record (report.per.json) is the committed form
+eval/results/**/report.bundle.json
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# --- frontend: sources and the prebuilt bundle are committed, dependencies are not ---
+frontend/node_modules/
+frontend/.vite/
+frontend/test-results/
+frontend/playwright-report/
+
+# --- sync helpers between the build workspace and the Mac ---
+_sync/
+
+# --- OS / editors ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- derived caches (speech evaluation clips, embeddings) ---
+data/cache/
